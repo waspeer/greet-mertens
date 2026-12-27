@@ -24,29 +24,25 @@ const { categories, isCurrent, mainImage, title, excerpt } = projectPreview;
     <SanityImage {...mainImage} width={700} aspectRatioOverride={16 / 9} caption="" />
   </div>
 
-  {
-    isCurrent && (
-      <div class="project-preview__current-badge">
-        <Icon name="fa-regular:clock" />
-      </div>
-    )
-  }
+  {isCurrent && (
+    <div class="project-preview__current-badge">
+      <Icon name="fa-regular:clock" />
+    </div>
+  )}
 
   {type === 'slim' && <div class="project-preview__title--slim">{title}</div>}
 
-  {
-    type === 'normal' && (
-      <>
-        {!!categories?.length && (
-          <CategoryBadge category={categories[0]!} class="project-preview__category" />
-        )}
-        <h3 class="project-preview__title">{title}</h3>
-        <div class="project-preview__excerpt">
-          <PortableText blocks={excerpt} />
-        </div>
-      </>
-    )
-  }
+  {type === 'normal' && (
+    <>
+      {!!categories?.length && (
+        <CategoryBadge category={categories[0]!} class="project-preview__category" />
+      )}
+      <h3 class="project-preview__title">{title}</h3>
+      <div class="project-preview__excerpt">
+        <PortableText blocks={excerpt} />
+      </div>
+    </>
+  )}
 </div>
 
 <style>

@@ -52,32 +52,28 @@ const formattedDate =
 
 <Layout title={article.title ?? ''}>
   <article class="[ article ] [ stack ]">
-    {
-      mainImage && (
-        <div class="article__main-image">
-          <SanityImage {...mainImage} aspectRatioOverride={16 / 9} />
-        </div>
-      )
-    }
+    {mainImage && (
+      <div class="article__main-image">
+        <SanityImage {...mainImage} aspectRatioOverride={16 / 9} />
+      </div>
+    )}
 
     <div class="[ article__text ] [ stack ]">
       <header class="[ article__header ] [ stack ]">
         <h2 class="article__title">{title}</h2>
         <div class="[ article__info ] [ cluster ]">
           <div class="article__published-at">{formattedDate}</div>
-          {
-            !!categories?.length && (
-              <ul class="article__categories">
-                {categories.map((category) => (
-                  <li>
-                    <a href={categoryUrl(category)}>
-                      <CategoryBadge category={category} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
+          {!!categories?.length && (
+            <ul class="article__categories">
+              {categories.map((category) => (
+                <li>
+                  <a href={categoryUrl(category)}>
+                    <CategoryBadge category={category} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </header>
 

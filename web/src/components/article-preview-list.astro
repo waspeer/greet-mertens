@@ -12,15 +12,13 @@ const { class: className, articlePreviews } = Astro.props;
 ---
 
 <ul class:list={['article-preview-list', 'focussed-list', 'stack', className]}>
-  {
-    articlePreviews.map((articlePreview) => (
-      <li>
-        <a href={articleUrl(articlePreview)}>
-          <ArticlePreview {...articlePreview} />
-        </a>
-      </li>
-    ))
-  }
+  {articlePreviews.map((articlePreview) => (
+    <li>
+      <a href={articleUrl(articlePreview)}>
+        <ArticlePreview {...articlePreview} />
+      </a>
+    </li>
+  ))}
 </ul>
 
 <style>

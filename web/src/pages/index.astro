@@ -40,14 +40,12 @@ const { email, tagline, portrait, projectHighlights } = await sanity.client
       </div>
     </div>
 
-    {
-      projectHighlights && (
-        <div class="[ home__project-highlights ] [ stack ]">
-          <h3 class="gentle-heading">Uitgelichte Projecten</h3>
-          <ProjectPreviewList projectPreviews={projectHighlights} type="slim" />
-        </div>
-      )
-    }
+    {projectHighlights && (
+      <div class="[ home__project-highlights ] [ stack ]">
+        <h3 class="gentle-heading">Uitgelichte Projecten</h3>
+        <ProjectPreviewList projectPreviews={projectHighlights} type="slim" />
+      </div>
+    )}
   </div>
 </Layout>
 

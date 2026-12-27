@@ -34,9 +34,7 @@ const {
   ${dominantColor ? `--dominant-color: ${dominantColor}` : ''};
 `}
 >
-  <div class="picture__img-wrapper">
-    {src && <img alt={alt} loading={loading} src={src} />}
-  </div>
+  <div class="picture__img-wrapper">{src && <img alt={alt} loading={loading} src={src} />}</div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
