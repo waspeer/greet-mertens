@@ -1,14 +1,14 @@
 ---
 import { defaultComponents, toHTML } from '@portabletext/to-html';
 import type { TypedObject } from '@portabletext/types';
-import { differenceInDays, format, formatDistanceToNow, isFuture } from 'date-fns';
+import { differenceInDays, formatDistanceToNow, isFuture } from 'date-fns';
 import { nl as locale } from 'date-fns/locale';
 import CategoryBadge from '../../../../components/category-badge.astro';
 import SanityImage from '../../../../components/sanity-image.astro';
 import Layout from '../../../../layouts/layout.astro';
 import { attachment, figure, player } from '../../../../lib/portable-text';
 import * as sanity from '../../../../lib/sanity';
-import { categoryUrl } from '../../../../lib/util';
+import { categoryUrl, formatDate } from '../../../../lib/util';
 
 type SanityData = {
   _id: string;
@@ -47,7 +47,7 @@ const { categories, mainImage, publishedAt, title, body } = article;
 const formattedDate =
   differenceInDays(new Date(publishedAt!), new Date()) > 3
     ? formatDistanceToNow(new Date(publishedAt!), { locale })
-    : format(new Date(publishedAt!), 'd MMMM yyyy', { locale });
+    : formatDate(publishedAt!, 'd MMMM yyyy');
 ---
 
 <Layout title={article.title ?? ''}>

@@ -1,12 +1,24 @@
+import { tz } from '@date-fns/tz';
 import type { SanityAsset } from '@sanity/image-url';
 import { format } from 'date-fns';
+import { nl } from 'date-fns/locale/nl';
 
 const SANITY_CDN_BASE_URL = 'https://cdn.sanity.io/';
 const SANITY_DATASET = import.meta.env.SANITY_DATASET;
 const SANITY_PROJECT = import.meta.env.SANITY_PROJECT_ID;
 
+const dutchTime = tz('Europe/Amsterdam');
+
+/**
+ * Formats a date in Dutch, in Dutch time. The server runs in UTC, where a date
+ * picked in the Studio (midnight in the Netherlands) still falls on the day before.
+ */
+export function formatDate(date: string, pattern: string) {
+  return format(new Date(date), pattern, { in: dutchTime, locale: nl });
+}
+
 export function articleUrl({ publishedAt, slug }: { publishedAt: string; slug: string }) {
-  const dateSegment = format(new Date(publishedAt), 'yyyy/MM');
+  const dateSegment = formatDate(publishedAt, 'yyyy/MM');
   return `/artikelen/${dateSegment}/${slug}/`;
 }
 

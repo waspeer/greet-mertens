@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/netlify": "^8.3.0",
+    "@date-fns/tz": "^1.5.0",
     "@fontsource/rubik": "^6.0.0",
     "@iconify-json/fa-regular": "^1.2.2",
     "@portabletext/to-html": "^6.0.0",

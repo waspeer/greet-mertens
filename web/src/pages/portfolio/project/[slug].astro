@@ -1,14 +1,12 @@
 ---
 import { defaultComponents, toHTML } from '@portabletext/to-html';
 import { Icon } from 'astro-icon/components';
-import { format as formatDate } from 'date-fns';
-import { nl as locale } from 'date-fns/locale';
 import CategoryBadge from '../../../components/category-badge.astro';
 import SanityImage from '../../../components/sanity-image.astro';
 import Layout from '../../../layouts/layout.astro';
 import { attachment, figure, player } from '../../../lib/portable-text';
 import * as sanity from '../../../lib/sanity';
-import { articleUrl, categoryUrl } from '../../../lib/util';
+import { articleUrl, categoryUrl, formatDate } from '../../../lib/util';
 
 type SanityData = {
   categories: sanity.CategoryFragment[];
@@ -68,9 +66,7 @@ const { categories, isCurrent, mainImage, publishedAt, title, body, relatedArtic
             </div>
           )}
           {!!publishedAt && !isCurrent && (
-            <div class="project__published-at">
-              {formatDate(new Date(publishedAt), 'MMMM yyyy', { locale })}
-            </div>
+            <div class="project__published-at">{formatDate(publishedAt, 'MMMM yyyy')}</div>
           )}
           {!!categories?.length && (
             <ul class="[ project__categories ] [ cluster ]">
@@ -142,7 +138,7 @@ const { categories, isCurrent, mainImage, publishedAt, title, body, relatedArtic
                                   ${title}
                                 </div>
                                 <div class="project__related-article-date">
-                                  ${formatDate(new Date(publishedAt), 'd MMMM yyyy', { locale })}
+                                  ${formatDate(publishedAt, 'd MMMM yyyy')}
                                 </div>
                               </div>
                             </a>
