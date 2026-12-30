@@ -52,45 +52,37 @@ const { categories, isCurrent, mainImage, publishedAt, title, body, relatedArtic
 
 <Layout title={project.title ?? ''}>
   <article class="[ project ] [ stack ]">
-    {
-      mainImage && (
-        <div class="project__main-image">
-          <SanityImage {...mainImage} aspectRatioOverride={1.78} />
-        </div>
-      )
-    }
+    {mainImage && (
+      <div class="project__main-image">
+        <SanityImage {...mainImage} aspectRatioOverride={1.78} />
+      </div>
+    )}
     <div class="[ project__text ] [ stack ]">
       <header class="[ project__header ] [ stack ]">
         <h2 class="project__title">{title}</h2>
         <div class="[ project__info ] [ cluster ]">
-          {
-            isCurrent && (
-              <div class="[ project__current-badge ] [ badge ]">
-                <Icon name="fa-regular:clock" />
-                Nog lopend project
-              </div>
-            )
-          }
-          {
-            !!publishedAt && !isCurrent && (
-              <div class="project__published-at">
-                {formatDate(new Date(publishedAt), 'MMMM yyyy', { locale })}
-              </div>
-            )
-          }
-          {
-            !!categories?.length && (
-              <ul class="[ project__categories ] [ cluster ]">
-                {categories.map((category) => (
-                  <li>
-                    <a href={categoryUrl(category)}>
-                      <CategoryBadge category={category} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
+          {isCurrent && (
+            <div class="[ project__current-badge ] [ badge ]">
+              <Icon name="fa-regular:clock" />
+              Nog lopend project
+            </div>
+          )}
+          {!!publishedAt && !isCurrent && (
+            <div class="project__published-at">
+              {formatDate(new Date(publishedAt), 'MMMM yyyy', { locale })}
+            </div>
+          )}
+          {!!categories?.length && (
+            <ul class="[ project__categories ] [ cluster ]">
+              {categories.map((category) => (
+                <li>
+                  <a href={categoryUrl(category)}>
+                    <CategoryBadge category={category} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </header>
       <div

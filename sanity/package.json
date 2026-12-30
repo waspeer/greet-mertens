@@ -15,22 +15,22 @@
     "start": "sanity start"
   },
   "dependencies": {
-    "@sanity/color-input": "^6.1.4",
-    "@sanity/image-url": "^2.1.1",
-    "@sanity/ui": "^4.0.7",
-    "@sanity/vision": "^6.12.0",
+    "@sanity/color-input": "^7.0.3",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^4.4.17",
+    "@sanity/vision": "^7.1.0",
     "date-fns": "^4.4.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "react-is": "^19.2.8",
+    "react-is": "^19.3.1",
     "react-player": "^3.4.0",
-    "sanity": "^6.12.0",
-    "sanity-plugin-asset-source-unsplash": "^7.0.25",
-    "styled-components": "^6.5.3"
+    "sanity": "^7.1.0",
+    "sanity-plugin-asset-source-unsplash": "^8.0.3",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@types/react": "^19.2.18",
-    "typescript": "^6.0.3"
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
   }
 }

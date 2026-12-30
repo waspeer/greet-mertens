@@ -20,16 +20,14 @@ const articlePreviewsByYear = Object.groupBy(articlePreviews, (article) =>
     <div class="stack">
       <h2 class="gentle-heading">Alle artikelen</h2>
 
-      {
-        Object.entries(articlePreviewsByYear)
-          .toReversed()
-          .map(([year, articlePreviews]) => (
-            <>
-              <div class="archive__year">{year}</div>
-              <ArticlePreviewList articlePreviews={articlePreviews ?? []} />
-            </>
-          ))
-      }
+      {Object.entries(articlePreviewsByYear)
+        .toReversed()
+        .map(([year, articlePreviews]) => (
+          <>
+            <div class="archive__year">{year}</div>
+            <ArticlePreviewList articlePreviews={articlePreviews ?? []} />
+          </>
+        ))}
     </div>
   </div>
 </Layout>

@@ -13,15 +13,13 @@ const { class: className, projectPreviews, type } = Astro.props;
 ---
 
 <ul class:list={['project-preview-list', 'focussed-list', 'grid', className]} data-type={type}>
-  {
-    projectPreviews.map((projectPreview) => (
-      <li>
-        <a href={projectUrl(projectPreview)}>
-          <ProjectPreview projectPreview={projectPreview} type={type} />
-        </a>
-      </li>
-    ))
-  }
+  {projectPreviews.map((projectPreview) => (
+    <li>
+      <a href={projectUrl(projectPreview)}>
+        <ProjectPreview projectPreview={projectPreview} type={type} />
+      </a>
+    </li>
+  ))}
 </ul>
 
 <style>

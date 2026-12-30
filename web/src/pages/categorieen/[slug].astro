@@ -44,44 +44,36 @@ const { title, color, description, icon, articles, projects } = category;
 
     <div class="[ category-overview__info ] [ stack ]">
       <h2 class="category-overview__heading" style={`--color: ${color ?? 'black'};`}>
-        {
-          icon && (
-            <span class="category__icon" role="img" aria-label={icon.description}>
-              {icon.icon}
-            </span>
-          )
-        }
+        {icon && (
+          <span class="category__icon" role="img" aria-label={icon.description}>
+            {icon.icon}
+          </span>
+        )}
         {title}
       </h2>
     </div>
     <p class="category-overview__description">{description}</p>
   </div>
 
-  {
-    !!projects.length && (
-      <div class="[ category-overview__related-content ] [ stack ]">
-        <h2 class="gentle-heading">Projecten in deze categorie</h2>
-        <ProjectPreviewList projectPreviews={projects} type="normal" />
-      </div>
-    )
-  }
+  {!!projects.length && (
+    <div class="[ category-overview__related-content ] [ stack ]">
+      <h2 class="gentle-heading">Projecten in deze categorie</h2>
+      <ProjectPreviewList projectPreviews={projects} type="normal" />
+    </div>
+  )}
 
-  {
-    !!articles.length && (
-      <div class="[ category-overview__related-content ] [ stack ]">
-        <h2 class="gentle-heading">Artikelen in deze categorie</h2>
-        <ArticlePreviewList articlePreviews={articles} />
-      </div>
-    )
-  }
+  {!!articles.length && (
+    <div class="[ category-overview__related-content ] [ stack ]">
+      <h2 class="gentle-heading">Artikelen in deze categorie</h2>
+      <ArticlePreviewList articlePreviews={articles} />
+    </div>
+  )}
 
-  {
-    !projects.length && !articles.length && (
-      <div class="category-overview__no-related-content">
-        Er zijn nog geen projecten of artikelen in deze categorie.
-      </div>
-    )
-  }
+  {!projects.length && !articles.length && (
+    <div class="category-overview__no-related-content">
+      Er zijn nog geen projecten of artikelen in deze categorie.
+    </div>
+  )}
 </Layout>
 
 <style>

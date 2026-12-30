@@ -17,13 +17,11 @@ const hasMoreArticles = true;
     <div class="stack">
       <h2 class="gentle-heading">Recente artikelen</h2>
       <ArticlePreviewList articlePreviews={articlePreviews} />
-      {
-        hasMoreArticles && (
-          <a class="article-recent-list__more-link" href="/artikelen/archief">
-            Meer artikelen »
-          </a>
-        )
-      }
+      {hasMoreArticles && (
+        <a class="article-recent-list__more-link" href="/artikelen/archief">
+          Meer artikelen »
+        </a>
+      )}
     </div>
   </div>
 </Layout>
